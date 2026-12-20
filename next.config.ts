@@ -2,9 +2,9 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   allowedDevOrigins: ["127.0.0.1"],
-  // Next 16.3 + Vercel's adapter skips next-server.js.nft.json when standalone
-  // is on; Vercel ignores standalone anyway. Keep it for Docker / self-host.
-  ...(process.env.VERCEL ? {} : { output: "standalone" as const }),
+  // Vercel and Netlify adapters handle Next.js packaging themselves;
+  // keep standalone only for Docker / self-host.
+  ...(process.env.VERCEL || process.env.NETLIFY ? {} : { output: "standalone" as const }),
   turbopack: {
     root: process.cwd(),
   },
