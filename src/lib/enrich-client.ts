@@ -3,7 +3,7 @@ import {
   type EnrichmentResult,
 } from "@/store/sorting-board-store";
 
-const ENRICH_TIMEOUT_MS = 15_000;
+const ENRICH_TIMEOUT_MS = 45_000;
 const activeControllers = new Map<string, AbortController>();
 
 const NO_MATCH_FACT_RE =
@@ -84,7 +84,7 @@ export async function runMonidEnrichment(
     const isTimeout =
       reason instanceof Error && reason.message === "timeout";
     const friendlyMessage = isTimeout
-      ? "Verification timed out after 15s. Please try again."
+      ? "Verification timed out after 45s. Please try again."
       : err instanceof Error
         ? err.message
         : "Verification failed";
