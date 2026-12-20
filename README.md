@@ -12,6 +12,7 @@
   </p>
 
   <p><code>01 Sort</code> (Swift Deal Table) → <code>02 Organize</code> (Kanban Board) → <code>03 Schedule</code> (Weekly Priority Timeline)</p>
+  <p><strong><a href="https://sorting-board.netlify.app/">Try the Live App →</a></strong></p>
 </div>
 
 ---
@@ -91,6 +92,8 @@ Defined in [`src/lib/library.tsx`](src/lib/library.tsx) and compiled to [`src/ge
 ---
 
 ## Getting Started
+
+**Try it online:** [https://sorting-board.netlify.app/](https://sorting-board.netlify.app/) — or run it locally:
 
 1. **Install dependencies**
    ```bash
