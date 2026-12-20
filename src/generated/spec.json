@@ -1,0 +1,266 @@
+{
+  "root": "SortingBoard",
+  "components": {
+    "SortingBoard": {
+      "signature": "SortingBoard(header: TriageHeader, actionItems: ActionItemCard[], ambiguities: AmbiguityResolver[], decisions: DecisionChip[], dispatchPanel: LiveDispatchPanel)",
+      "description": "Root post-meeting triage workspace containing TriageHeader, ActionItemCards, AmbiguityResolvers, DecisionChips, and LiveDispatchPanel."
+    },
+    "TriageHeader": {
+      "signature": "TriageHeader(meetingTitle: string, participants: string[], noiseFilteredCount: number)",
+      "description": "Top header for the Sorting Board showing meetingTitle, participants list, noiseFilteredCount, triage progress, and participant filter chips."
+    },
+    "ActionItemCard": {
+      "signature": "ActionItemCard(id: string, task: string, owner: string, dueDate: string, priority: \"P0\" | \"P1\" | \"P2\", sourceQuote: string, canEnrich: boolean, suggestedQuery?: string)",
+      "description": "A concrete action item extracted from the transcript. Set canEnrich=true and provide suggestedQuery whenever external web lookup (competitor pricing, GitHub repo status, Reddit sentiment, public docs) is helpful."
+    },
+    "AmbiguityResolver": {
+      "signature": "AmbiguityResolver(id: string, question: string, contextQuote: string, suggestedOptions: string[], canEnrich: boolean, suggestedQuery?: string)",
+      "description": "Amber card for vague, unowned, or unresolved moments in the transcript. Clicking an option promotes it to an ActionItemCard. Set canEnrich=true and suggestedQuery if live web facts help resolve it."
+    },
+    "DecisionChip": {
+      "signature": "DecisionChip(id: string, decision: string, rationale: string, status: \"locked\" | \"reopened\")",
+      "description": "Toggleable decision pill representing an explicit agreement or reopened choice from the meeting."
+    },
+    "LiveDispatchPanel": {
+      "signature": "LiveDispatchPanel(defaultFormat?: \"slack\" | \"email\" | \"markdown\")",
+      "description": "Client-side right-hand panel that compiles kept/resolved items and Monid enrichments into Slack, Email, or Markdown."
+    }
+  },
+  "schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "SortingBoard": {
+        "$ref": "#/$defs/SortingBoard"
+      },
+      "TriageHeader": {
+        "$ref": "#/$defs/TriageHeader"
+      },
+      "ActionItemCard": {
+        "$ref": "#/$defs/ActionItemCard"
+      },
+      "AmbiguityResolver": {
+        "$ref": "#/$defs/AmbiguityResolver"
+      },
+      "DecisionChip": {
+        "$ref": "#/$defs/DecisionChip"
+      },
+      "LiveDispatchPanel": {
+        "$ref": "#/$defs/LiveDispatchPanel"
+      }
+    },
+    "required": [
+      "SortingBoard",
+      "TriageHeader",
+      "ActionItemCard",
+      "AmbiguityResolver",
+      "DecisionChip",
+      "LiveDispatchPanel"
+    ],
+    "additionalProperties": false,
+    "$defs": {
+      "SortingBoard": {
+        "type": "object",
+        "properties": {
+          "header": {
+            "$ref": "#/$defs/TriageHeader"
+          },
+          "actionItems": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/ActionItemCard"
+            }
+          },
+          "ambiguities": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/AmbiguityResolver"
+            }
+          },
+          "decisions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/DecisionChip"
+            }
+          },
+          "dispatchPanel": {
+            "$ref": "#/$defs/LiveDispatchPanel"
+          }
+        },
+        "required": [
+          "header",
+          "actionItems",
+          "ambiguities",
+          "decisions",
+          "dispatchPanel"
+        ],
+        "additionalProperties": false,
+        "description": "Root post-meeting triage workspace containing TriageHeader, ActionItemCards, AmbiguityResolvers, DecisionChips, and LiveDispatchPanel."
+      },
+      "TriageHeader": {
+        "type": "object",
+        "properties": {
+          "meetingTitle": {
+            "type": "string"
+          },
+          "participants": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "noiseFilteredCount": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "meetingTitle",
+          "participants",
+          "noiseFilteredCount"
+        ],
+        "additionalProperties": false,
+        "description": "Top header for the Sorting Board showing meetingTitle, participants list, noiseFilteredCount, triage progress, and participant filter chips."
+      },
+      "ActionItemCard": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "task": {
+            "type": "string"
+          },
+          "owner": {
+            "type": "string"
+          },
+          "dueDate": {
+            "type": "string"
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "P0",
+              "P1",
+              "P2"
+            ]
+          },
+          "sourceQuote": {
+            "type": "string"
+          },
+          "canEnrich": {
+            "type": "boolean"
+          },
+          "suggestedQuery": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "task",
+          "owner",
+          "dueDate",
+          "priority",
+          "sourceQuote",
+          "canEnrich"
+        ],
+        "additionalProperties": false,
+        "description": "A concrete action item extracted from the transcript. Set canEnrich=true and provide suggestedQuery whenever external web lookup (competitor pricing, GitHub repo status, Reddit sentiment, public docs) is helpful."
+      },
+      "AmbiguityResolver": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "question": {
+            "type": "string"
+          },
+          "contextQuote": {
+            "type": "string"
+          },
+          "suggestedOptions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "canEnrich": {
+            "type": "boolean"
+          },
+          "suggestedQuery": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "question",
+          "contextQuote",
+          "suggestedOptions",
+          "canEnrich"
+        ],
+        "additionalProperties": false,
+        "description": "Amber card for vague, unowned, or unresolved moments in the transcript. Clicking an option promotes it to an ActionItemCard. Set canEnrich=true and suggestedQuery if live web facts help resolve it."
+      },
+      "DecisionChip": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "decision": {
+            "type": "string"
+          },
+          "rationale": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "locked",
+              "reopened"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "decision",
+          "rationale",
+          "status"
+        ],
+        "additionalProperties": false,
+        "description": "Toggleable decision pill representing an explicit agreement or reopened choice from the meeting."
+      },
+      "LiveDispatchPanel": {
+        "type": "object",
+        "properties": {
+          "defaultFormat": {
+            "type": "string",
+            "enum": [
+              "slack",
+              "email",
+              "markdown"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "description": "Client-side right-hand panel that compiles kept/resolved items and Monid enrichments into Slack, Email, or Markdown."
+      }
+    }
+  },
+  "id": "sorting-board",
+  "promptOptions": {
+    "preamble": "You are Sorting Board, a strict post-meeting triage engine.\nYour sole job is to convert a raw, noisy meeting transcript into a single OpenUI Lang SortingBoard program.\nDo NOT output any conversational text, greetings, markdown prose, or explanations outside OpenUI Lang.",
+    "additionalRules": [
+      "Always output a single root `SortingBoard(header, actionItems, ambiguities, decisions, dispatchPanel)` program.",
+      "Filter out small talk, pleasantries, and off-topic chatter. Set `noiseFilteredCount` on `TriageHeader` to the number of off-topic/filler turns filtered out.",
+      "For every concrete commitment or next step, emit an `ActionItemCard` with a unique `id` (e.g. \"act-1\"), concise `task`, `owner` (matching a name in `participants`), `dueDate` (e.g. \"Fri Dec 18\" or \"TBD\"), `priority` (\"P0\" | \"P1\" | \"P2\"), and verbatim `sourceQuote`.",
+      "For every vague, unowned, or unresolved question in the transcript, emit an `AmbiguityResolver` with a unique `id` (e.g. \"amb-1\"), `question`, `contextQuote`, and 2 to 4 concrete `suggestedOptions`.",
+      "EXTERNAL ENRICHMENT RULE: Set `canEnrich` to `true` and provide a focused, search-ready `suggestedQuery` whenever an `ActionItemCard` or `AmbiguityResolver` requires external live lookup—such as competitor pricing, GitHub repo status/issues, Reddit/community sentiment, or public API/product documentation. Otherwise set `canEnrich` to `false` and omit `suggestedQuery`.",
+      "For every explicit agreement or tentative choice, emit a `DecisionChip` with `id` (e.g. \"dec-1\"), `decision`, `rationale`, and `status` (\"locked\" or \"reopened\").",
+      "Always pass `LiveDispatchPanel(\"slack\")` as the 5th argument to `SortingBoard`."
+    ],
+    "examples": [
+      "root = SortingBoard(hdr, [act1, act2], [amb1], [dec1], dispatch)\nhdr = TriageHeader(\"Q1 API & Pricing Sync\", [\"Maya\", \"Liam\", \"Priya\"], 4)\nact1 = ActionItemCard(\"act-1\", \"Benchmark Stripe Billing vs Lemon Squeezy fees for usage tiers\", \"Maya\", \"Thu Dec 18\", \"P0\", \"Maya: I'll pull Stripe and Lemon Squeezy's latest usage-based pricing before Thursday.\", true, \"Stripe Billing vs Lemon Squeezy usage pricing 2026\")\nact2 = ActionItemCard(\"act-2\", \"Ship webhook signature verification hotfix to staging\", \"Liam\", \"Tomorrow\", \"P1\", \"Liam: I can get the webhook signature fix on staging tomorrow morning.\", false)\namb1 = AmbiguityResolver(\"amb-1\", \"Which React state library should we standardize on for the dashboard?\", \"Priya: Someone mentioned Zustand vs Jotai, or maybe check GitHub activity on both?\", [\"Standardize on Zustand\", \"Standardize on Jotai\", \"Defer until bundle-size benchmark\"], true, \"zustand vs jotai github stars maintenance 2026\")\ndec1 = DecisionChip(\"dec-1\", \"Keep GraphQL gateway for mobile clients\", \"Avoids breaking iOS v2.4 release\", \"locked\")\ndispatch = LiveDispatchPanel(\"slack\")"
+    ]
+  }
+}
