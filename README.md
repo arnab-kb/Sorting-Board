@@ -4,10 +4,11 @@
   <p><strong>Turn raw meeting transcripts into a tactile 3-step triage workspace — not a wall of chat text.</strong></p>
 
   <p>
-    <img src="https://img.shields.io/badge/Burn%20the%20Chat-Application%20Track-C85A32?style=flat-square" alt="Burn the Chat — Application Track" />
     <img src="https://img.shields.io/badge/OpenUI%20Lang-1.3.0-191816?style=flat-square" alt="OpenUI Lang" />
     <img src="https://img.shields.io/badge/Next.js-16-000000?style=flat-square" alt="Next.js 16" />
+    <img src="https://img.shields.io/badge/Zustand-Persisted-525866?style=flat-square" alt="Zustand" />
     <img src="https://img.shields.io/badge/Monid-Live%20Fact%20Check-2D6A4F?style=flat-square" alt="Monid Live Fact Check" />
+    <img src="https://img.shields.io/badge/License-MIT-E6E4DD?style=flat-square" alt="MIT License" />
   </p>
 
   <p><code>01 Sort</code> (Swift Deal Table) → <code>02 Organize</code> (Kanban Board) → <code>03 Schedule</code> (Weekly Priority Timeline)</p>
@@ -15,17 +16,16 @@
 
 ---
 
-## Why Sorting Board?
+## Overview
 
-Most meeting AI tools dump another wall of bullet points into a chat window. You still have to read, chase owners, verify claims, and copy everything into Slack or your calendar.
+Most meeting assistants turn a messy transcript into another wall of text you still have to read, verify, and copy into Slack or your calendar.
 
-**Sorting Board** replaces the chat box with a structured, interactive workspace streamed directly via **OpenUI Lang**. Paste a transcript (or click **Run Demo**), sort cards with your keyboard, verify claims live against the web with **Monid**, drag tasks across an infinite weekly timeline, and dispatch clean updates in one click.
+**Sorting Board** turns raw meeting notes directly into an interactive workspace powered by **OpenUI Lang**. Paste a transcript (or try the built-in **Run Demo** walkthrough), sort extracted cards with your keyboard, verify open claims against live web data with **Monid**, drag tasks across an infinite weekly timeline, and export clean updates in one click.
 
 ---
 
 ## Preview
 
-<!-- Drop your screenshots or demo GIF into docs/ and update these paths -->
 | Landing & Run Demo | 01 Sort — Swift Deal Table |
 | :---: | :---: |
 | ![Landing](docs/landing.png) | ![Sort](docs/sort.png) |
@@ -65,15 +65,15 @@ Defined in [`src/lib/library.tsx`](src/lib/library.tsx) and compiled to [`src/ge
 
 ---
 
-## Key Features
+## Features
 
-- **01 Sort — Swift Deal Table**: Tactile card-dealing triage using drag-and-drop or `W`/`A`/`S`/`D` / Arrow keys to route cards into *Do Now (P0)*, *Scheduled*, *Needs Clarification*, or *Dismiss*.
-- **02 Organize — Kanban Board**: Three-column editorial board with cross-column and same-column reordering, wide horizontal inline text editing, a date + TBD picker, and manual card/decision creation.
-- **03 Schedule — Weekly Priority Timeline**: Infinite horizontally scrollable Monday-first timeline with full-day scroll snapping, live visible-week header navigation, `Sat`/`Sun` toggles, past-day read-only guards, and automatic priority sorting (`P0 → P1 → P2`).
+- **01 Sort — Swift Deal Table**: Card-dealing triage using drag-and-drop or `W`/`A`/`S`/`D` / Arrow keys to route items into *Do Now (P0)*, *Scheduled*, *Needs Clarification*, or *Dismiss*.
+- **02 Organize — Kanban Board**: Three-column board with cross-column and same-column reordering, wide horizontal inline editing, a date + TBD picker, and manual card/decision creation.
+- **03 Schedule — Weekly Priority Timeline**: Infinite horizontally scrollable Monday-first timeline with full-day scroll snapping, live visible-week navigation, `Sat`/`Sun` toggles, past-day read-only guards, and automatic priority sorting (`P0 → P1 → P2`).
 - **Live Fact Verification (Monid)**: Click **Verify fact** on eligible cards to run Monid's `Discover → Inspect → Run` loop with a 15s timeout, retry handling, and an **Unverified · No matching live source** badge when no matching dataset exists.
-- **Interactive Demo & Onboarding**: Click **Run Demo** on the landing page for a guided 4-step walkthrough; personalize your name and role for tailored Slack and Email signatures.
+- **Interactive Demo & Personalization**: Click **Run Demo** on the landing page for a guided 4-step walkthrough; add your name and role for tailored Slack and Email signatures.
 - **Transcript Drawer**: Click the quote icon on any card to jump directly to the highlighted line in the source transcript.
-- **Resilient Error Handling**: Validates transcript length (`20–50,000` chars), supports stream **Cancel** and **Retry**, aborts stale Monid requests on meeting switch, guards `localStorage` against corruption/quota limits, and provides clipboard fallbacks.
+- **Resilient State & Error Handling**: Validates transcript length (`20–50,000` chars), supports stream **Cancel** and **Retry**, aborts stale Monid requests on meeting switch, guards `localStorage` against corruption/quota limits, and provides clipboard fallbacks.
 
 ---
 
@@ -114,7 +114,7 @@ Defined in [`src/lib/library.tsx`](src/lib/library.tsx) and compiled to [`src/ge
    npm run dev
    ```
 
-4. Open [http://localhost:3000](http://localhost:3000), paste a meeting transcript (or click **Run Demo**), and sort your meeting.
+4. Open [http://localhost:3000](http://localhost:3000), paste a meeting transcript (or click **Run Demo**), and start sorting.
 
 ---
 
@@ -141,3 +141,9 @@ src/
 └── store/
     └── sorting-board-store.ts     # Persisted Zustand store + undo stack
 ```
+
+---
+
+## License
+
+[MIT](LICENSE)
